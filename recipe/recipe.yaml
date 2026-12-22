@@ -1,0 +1,57 @@
+schema_version: 1
+
+context:
+  name: afm
+  version: "1.0.1"
+  ruby_min: "3.3"
+
+package:
+  name: rb-afm
+  version: ${{ version }}
+
+source:
+  url: https://rubygems.org/downloads/${{ name }}-${{ version }}.gem
+  sha256: 4fc98c6ea9cad60c25ae12bad517513b0d6fdbedc099e25be88bf47977b7d879
+
+build:
+  number: 0
+  noarch: generic
+  script:
+    - gem install -N -l -V --norc --ignore-dependencies -n $PREFIX/bin ${{ name }}-${{ version }}.gem
+    - gem unpack ${{ name }}-${{ version }}.gem
+
+requirements:
+  host:
+    - ruby ${{ ruby_min }}.*
+  run:
+    - ruby >=${{ ruby_min }}
+
+tests:
+  - package_contents:
+      files:
+        - share/rubygems/gems/${{ name }}-${{ version }}/lib/afm.rb
+        - share/rubygems/specifications/${{ name }}-${{ version }}.gemspec
+  - script:
+      - ruby -r afm -e 'exit 0'
+    requirements:
+      run:
+        - ruby ${{ ruby_min }}.*
+  - script:
+      - ruby -r afm -e 'exit 0'
+    requirements:
+      run:
+        - ruby 4.0.*
+
+about:
+  homepage: https://rubygems.org/gems/afm
+  license: MIT
+  license_file: ${{ name }}-${{ version }}/LICENSE
+  summary: a simple library to read afm files and use the data conveniently.
+  documentation: https://www.rubydoc.info/gems/afm
+  repository: https://github.com/halfbyte/afm
+
+extra:
+  recipe-maintainers:
+    - ajaypnair09
+    - rudispr
+    - conda-forge/ruby
